@@ -7,18 +7,14 @@
 #include <zephyr/dt-bindings/input/input-event-codes.h>
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
 
 // conductorのレイヤー番号に合わせている(2026-12-18 conductor-layout)
-#define BASE 0
-#define SYMBOL 1
-#define NUMBER 2
-#define MOVE 3
+// 0 base / 1 symbol / 2 number / 3 move / 6 setting / 12 precision
 #define MOUSE 4       // オートマウスレイヤー(AML)
 #define SCROLL 5      // ボールがスクロールになる(overlayのscroll-layers)
-#define SETTING 6
-#define PRECISION 12  // ボールが遅くなる(overlayのsnipe-layers)
 #define GESTURE 13    // I+O同時押し中だけ有効。ボールを弾いた方向でキーを1回送る
 
 //mouse cursol
