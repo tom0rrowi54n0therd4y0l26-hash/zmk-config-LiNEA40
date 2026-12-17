@@ -1,6 +1,6 @@
 description: |
   ポインタの横移動を積算し、しきい値を超えたらビヘイビアを1回発火する入力プロセッサ。
-  bindings[0] = 左へ動かしたとき、bindings[1] = 右へ動かしたとき。
+  bindings は <左> <右> の2つ、または <左> <右> <上> <下> の4つ。
   処理中のポインタ移動は打ち消す(カーソルは動かない)。
 
 compatible: "zmk,input-processor-gesture-nav"
@@ -11,7 +11,7 @@ properties:
   bindings:
     type: phandle-array
     required: true
-    description: 左方向・右方向で発火するビヘイビア(この順で2つ)
+    description: 左・右(・上・下)で発火するビヘイビア(この順で2つまたは4つ)
 
   threshold:
     type: int

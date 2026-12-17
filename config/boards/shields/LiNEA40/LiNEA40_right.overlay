@@ -22,14 +22,9 @@
     // 逆に言うと、書いていないキーは押した瞬間にMOUSEレイヤーが落ちる。
     // MOUSEレイヤー上のキー(左右クリック等)は必ずここに入れること。
     excluded-positions = <
-        //7  // I
-        8  // O … MOUSEレイヤーで&rip_ldpi(DPIを下げる)
-        9  // P … MOUSEレイヤーで&rip_hdpi(DPIを上げる)
-        16 // J … 長押しでSCROLLレイヤー(押下でAMLが落ちないように除外)
-        17 // K … MOUSEレイヤーで&mkp MB1(左クリック)
-        18 // L … MOUSEレイヤーで&mkp MB2(右クリック)
-        //27   //,
-        //28   //.
+        17 // K … ピンチズーム・中クリックのコンボ用
+        18 // L … 右クリック・ピンチズームのコンボ用
+        19 // 左クリック(MOUSEレイヤーの&mkp MB1)
         20 // Z(shift)
         29 // /(shift)
         30 // Ctrl
@@ -72,10 +67,10 @@
         reg = <0>;
         spi-max-frequency = <2000000>;
         irq-gpios = <&xiao_d 6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>; //MOT-D6
-        snipe-layers = <2>;
-        // 5 = SPACE長押し、10 = SCROLLレイヤー(J長押し)。
-        // どちらもドライバ側でトラックボールを上下左右スクロールに変換する。
-        scroll-layers = <5 10>;
+        snipe-layers = <12>;   // 12 = Precisionレイヤー(conductorと同じ)
+        // 5 = SCROLLレイヤー(K+L同時押し、ピンチズーム)。
+        // ドライバ側でトラックボールを上下左右スクロールに変換する。
+        scroll-layers = <5>;
         //scroll-layers = <4 5 6>;
     };
 };
